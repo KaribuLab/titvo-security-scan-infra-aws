@@ -14,7 +14,7 @@ locals {
 }
 
 dependency "git_commit_files_input" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/sqs/git-commit-files/input"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/sqs/git-commit-files/input"
   mock_outputs = {
     queue_arn = "arn:aws:sqs:us-east-1:601238391153:test"
     queue_url = "https://sqs.us-east-1.amazonaws.com/601238391153/test"
@@ -23,7 +23,7 @@ dependency "git_commit_files_input" {
 }
 
 dependency "gateway_output" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/sqs/gateway/output"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/sqs/gateway/output"
   mock_outputs = {
     queue_arn = "arn:aws:sqs:us-east-1:601238391153:test"
     queue_url = "https://sqs.us-east-1.amazonaws.com/601238391153/test"
@@ -32,7 +32,7 @@ dependency "gateway_output" {
 }
 
 include {
-  path = find_in_parent_folders()
+  path = find_in_parent_folders(get_env("TG_ROOT_FILE", "root.hcl"))
 }
 
 inputs = {

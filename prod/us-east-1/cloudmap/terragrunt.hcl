@@ -15,7 +15,7 @@ locals {
 }
 
 dependency "parameter" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/ssm/paremeter/lookup"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/ssm/paremeter/lookup"
   mock_outputs = {
     parameters = {
       "${local.base_path}/vpc/vpc_id" = "vpc-000000000000000"
@@ -25,7 +25,7 @@ dependency "parameter" {
 }
 
 include {
-  path = find_in_parent_folders()
+  path = find_in_parent_folders(get_env("TG_ROOT_FILE", "root.hcl"))
 }
 
 inputs = {

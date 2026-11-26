@@ -10,7 +10,7 @@ locals {
 }
 
 dependency "git_commit_files_input" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/sqs/git-commit-files/input"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/sqs/git-commit-files/input"
   mock_outputs = {
     queue_arn  = "arn:aws:sqs:us-east-1:601238391153:test"
     queue_url  = "https://sqs.us-east-1.amazonaws.com/601238391153/test"
@@ -20,7 +20,7 @@ dependency "git_commit_files_input" {
 }
 
 dependency "gateway_output" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/sqs/gateway/output"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/sqs/gateway/output"
   mock_outputs = {
     queue_arn  = "arn:aws:sqs:us-east-1:601238391153:test"
     queue_url  = "https://sqs.us-east-1.amazonaws.com/601238391153/test"
@@ -30,7 +30,7 @@ dependency "gateway_output" {
 }
 
 dependency "ecs" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/ecs"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/ecs"
   mock_outputs = {
     cluster_name = "ecs-cluster-test"
   }
@@ -38,7 +38,7 @@ dependency "ecs" {
 }
 
 dependency "subnet" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/vpc/subnet/private"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/vpc/subnet/private"
   mock_outputs = {
     subnets_id = [
       "subnet-00000000000000000",
@@ -53,7 +53,7 @@ dependency "subnet" {
 }
 
 dependency "security_group" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/vpc/security-group"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/vpc/security-group"
   mock_outputs = {
     security_group_id = "sg-00000000000000000"
   }
@@ -61,7 +61,7 @@ dependency "security_group" {
 }
 
 dependency "cloudmap" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/cloudmap"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/cloudmap"
   mock_outputs = {
     cloudmap_id   = "ns-00000000000000000"
     cloudmap_arn  = "arn:aws:servicediscovery:us-west-2:000000000000:namespace/ns-00000000000000000"
@@ -71,7 +71,7 @@ dependency "cloudmap" {
 }
 
 dependency "eventbridge" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/eventbridge"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/eventbridge"
   mock_outputs = {
     eventbus_arn  = "arn:aws:events:us-west-2:000000000000:event-bus/ia-eventbus-test"
     eventbus_name = "ia-eventbus-test"
@@ -80,7 +80,7 @@ dependency "eventbridge" {
 }
 
 dependency "s3_cli_files" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/s3/cli-files"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/s3/cli-files"
   mock_outputs = {
     bucket_arn = "arn:aws:s3:::test-bucket"
     bucket_id  = "test-bucket"
@@ -89,7 +89,7 @@ dependency "s3_cli_files" {
 }
 
 dependency "s3_reports" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/s3/reports"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/s3/reports"
   mock_outputs = {
     bucket_arn         = "arn:aws:s3:::test-reports"
     bucket_name        = "test-reports"
@@ -99,7 +99,7 @@ dependency "s3_reports" {
 }
 
 dependency "s3_git_commit_files" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/s3/git-commit-files"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/s3/git-commit-files"
   mock_outputs = {
     bucket_arn = "arn:aws:s3:::test-git-commit-files"
     bucket_id  = "test-git-commit-files"
@@ -108,7 +108,7 @@ dependency "s3_git_commit_files" {
 }
 
 dependency "s3_rag_index" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/s3/rag-index"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/s3/rag-index"
   mock_outputs = {
     bucket_arn = "arn:aws:s3:::test-rag-index"
     bucket_id  = "test-rag-index"
@@ -117,7 +117,7 @@ dependency "s3_rag_index" {
 }
 
 dependency "dynamo_apikey" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/apikey"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/apikey"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-apikey"
     dynamodb_table_id  = "test-apikey"
@@ -126,7 +126,7 @@ dependency "dynamo_apikey" {
 }
 
 dependency "dynamo_cli_files" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/cli-files"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/cli-files"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-cli-files"
     dynamodb_table_id  = "test-cli-files"
@@ -135,7 +135,7 @@ dependency "dynamo_cli_files" {
 }
 
 dependency "dynamo_jobs" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/jobs"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/jobs"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-jobs"
     dynamodb_table_id  = "test-jobs"
@@ -144,7 +144,7 @@ dependency "dynamo_jobs" {
 }
 
 dependency "dynamo_parameter" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/parameter"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/parameter"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-parameter"
     dynamodb_table_id  = "test-parameter"
@@ -153,7 +153,7 @@ dependency "dynamo_parameter" {
 }
 
 dependency "dynamo_prompt" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/prompt"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/prompt"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-prompt"
     dynamodb_table_id  = "test-prompt"
@@ -162,7 +162,7 @@ dependency "dynamo_prompt" {
 }
 
 dependency "dynamo_repository" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/repository"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/repository"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-repository"
     dynamodb_table_id  = "test-repository"
@@ -171,7 +171,7 @@ dependency "dynamo_repository" {
 }
 
 dependency "dynamo_scan" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/scan"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/scan"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-scan"
     dynamodb_table_id  = "test-scan"
@@ -180,7 +180,7 @@ dependency "dynamo_scan" {
 }
 
 dependency "dynamo_session" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/session"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/session"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-session"
     dynamodb_table_id  = "test-session"
@@ -189,7 +189,7 @@ dependency "dynamo_session" {
 }
 
 dependency "dynamo_task" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/task"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/task"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-task"
     dynamodb_table_id  = "test-task"
@@ -198,7 +198,7 @@ dependency "dynamo_task" {
 }
 
 dependency "dynamo_user" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/dynamo/user"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/dynamo/user"
   mock_outputs = {
     dynamodb_table_arn = "arn:aws:dynamodb:us-east-1:000000000000:table/test-user"
     dynamodb_table_id  = "test-user"
@@ -207,7 +207,7 @@ dependency "dynamo_user" {
 }
 
 dependency "apigateway_task" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/apigateway/task"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/apigateway/task"
   mock_outputs = {
     api_gateway_id                = "abc123def456"
     api_gateway_api_full_endpoint = "https://abc123def456.execute-api.us-east-1.amazonaws.com/v1"
@@ -216,7 +216,7 @@ dependency "apigateway_task" {
 }
 
 dependency "apigateway_account" {
-  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.name}/us-east-1/apigateway/account"
+  config_path = "${get_parent_terragrunt_dir()}/${local.environment.locals.dir}/us-east-1/apigateway/account"
   mock_outputs = {
     api_gateway_id                = "xyz789ghi012"
     api_gateway_api_full_endpoint = "https://xyz789ghi012.execute-api.us-east-1.amazonaws.com/v1"
@@ -225,7 +225,7 @@ dependency "apigateway_account" {
 }
 
 include {
-  path = find_in_parent_folders()
+  path = find_in_parent_folders(get_env("TG_ROOT_FILE", "root.hcl"))
 }
 
 inputs = {
