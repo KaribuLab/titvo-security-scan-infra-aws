@@ -132,8 +132,11 @@ En `scripts/` existen utilidades para cargar parametros rapidamente:
 Variables esperadas en `.env` para estos scripts:
 
 ```bash
+AWS_REGION="us-east-2"                 # obligatoria: us-east-2 (prod) o us-east-1 (staging)
+TITVO_ENVIRONMENT="prod"               # opcional, por defecto prod; staging para el ambiente staging
 VPC_ID="vpc-xxxxxxxx"
 SUBNET_ID="subnet-xxxxxxxx"
+PRIVATE_SUBNETS_JSON='[{"cidr_block":"172.31.64.0/20","availability_zone":"us-east-1a","nat_gateway_id":"nat-xxxx"}]'  # opcional
 SECRET_NAME="/tvo/security-scan/prod/aes_secret"
 SECRET_KEY="<base64-32-bytes>"
 ```
@@ -171,6 +174,26 @@ terragrunt apply -auto-approve
 # Infraestructura productiva
 cd ../../../prod/us-east-1
 terragrunt run-all apply -auto-approve
+```
+
+## Ambiente staging (us-east-1)
+
+La carpeta `prod/us-east-1` es la plantilla de todos los ambientes: la region real sale de
+`AWS_REGION` y el nombre logico (sufijo de recursos y ruta SSM) de `TITVO_ENVIRONMENT`.
+
+| Ambiente | `AWS_REGION` | `TITVO_ENVIRONMENT` | Rama | Workflow |
+|----------|--------------|---------------------|------|----------|
+| produccion | `us-east-2` | (vacio, usa `prod`) | `main` | `deploy-to-aws.yml` |
+| staging | `us-east-1` | `staging` | `staging` | `deploy-to-staging.yml` |
+| local | MiniStack | `local` | — | `docker compose up infra` (titvo-dev) |
+
+Antes del primer despliegue de staging hay que publicar los parametros de red de `us-east-1`
+(`vpc/vpc_id`, `vpc-id`, `vpc/installer/subnets/private`) con `scripts/vpc_parameters.sh`, usando
+`AWS_REGION=us-east-1 TITVO_ENVIRONMENT=staging`. Plan local equivalente al del workflow:
+
+```bash
+cd prod/us-east-1
+AWS_REGION=us-east-1 TITVO_ENVIRONMENT=staging AWS_ACCOUNT_ID=<cuenta> terragrunt run-all plan
 ```
 
 ## Despliegue paso a paso

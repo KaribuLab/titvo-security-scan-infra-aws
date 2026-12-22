@@ -7,7 +7,9 @@ locals {
   project_prefis = local.project_prefix
   titvo_domain   = "titvo.com"
   environments = {
-    prod = "Production"
+    local   = "Local"
+    staging = "Staging"
+    prod    = "Production"
   }
   parameter_path   = "/tvo/security-scan"
   bucket_name      = "${local.project_name}-${local.region}-tfstate${local.bucket_suffix}"
