@@ -1,0 +1,47 @@
+# Despliega la infraestructura base de Titvo en el ambiente staging (us-east-1).
+# Reutiliza la carpeta prod/us-east-1 como plantilla: TITVO_ENVIRONMENT fija el nombre logico
+# (recursos *-staging, parametros /tvo/security-scan/staging) y AWS_REGION la region real.
+# Produccion (main -> us-east-2) la despliega deploy-to-aws.yml, que no cambia.
+name: Deploy to staging with Terragrunt
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  TITVO_ENVIRONMENT: staging
+
+concurrency:
+  group: titvo-infra-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TITVO_INFRA_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Apply Terragrunt
+        uses: gruntwork-io/terragrunt-action@v2
+        with:
+          tf_version: "1.9.8"
+          tg_version: "0.69.1"
+          tg_dir: "prod/us-east-1"
+          tg_command: "run-all apply --terragrunt-non-interactive -auto-approve"
+        env:
+          AWS_ACCOUNT_ID: ${{ secrets.AWS_TITVO_ACCOUNT_ID }}
+          AWS_REGION: ${{ env.AWS_REGION }}
+          TITVO_ENVIRONMENT: ${{ env.TITVO_ENVIRONMENT }}
